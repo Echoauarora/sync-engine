@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sync-engine
+
+app:
+  datasource:
+    source:
+      jdbc-url: "jdbc:mysql://127.0.0.1:3307/shop_source?useSSL=false&allowPublishKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&rewriteBatchedStatements=true"
+      username: sync
+      password: sync123
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      maximum-pool-size: 8
+      minimum-idle: 2
+      pool-name: pool-source
+      connection-timeout: 3000
+    target:
+      jdbc-url: "jdbc:mysql://127.0.0.1:3308/shop_target?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&rewriteBatchedStatements=true"
+      username: sync
+      password: sync123
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      maximum-pool-size: 16
+      minimum-idle: 4
+      pool-name: pool-target
+      connection-timeout: 3000
+    sync:
+      page-size: 5000
+      batch-size: 1000
+      tables:
+        - name: t_order
+          pk: id
+          columns: [id, order_no, user_id, amount, status, remark, version, created_at, updated_at]
+        - name: t_order_item
+          pk: id
+          columns: [id, order_no, sku_id, quantity, price, version, created_at, updated_at]

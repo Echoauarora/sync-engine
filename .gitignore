@@ -1,0 +1,22 @@
+# ---- 构建产物 ----
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ---- 日志 ----
+*.log
+logs/
+
+# ---- 操作系统 ----
+Thumbs.db
+.DS_Store
+
+# ---- 本地覆盖配置（可能含真实密码，不入库）----
+application-local.yml
+application-local.properties
